@@ -7,202 +7,159 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 1);
-            border: 1px solid #e2e8f0;
-        }
-
-        .status-done {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-
-        .status-pending {
-            background-color: #fef9c3;
-            color: #854d0e;
-        }
-
-        .status-deploy {
-            background-color: #e0f2fe;
-            color: #0369a1;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; }
+        .status-done { background-color: #dcfce7; color: #166534; }
+        .status-pending { background-color: #fef9c3; color: #854d0e; }
+        .status-deploy { background-color: #e0f2fe; color: #0369a1; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        /* Animasi transisi halus */
+        .collapsible-content { transition: max-height 0.3s ease-out, opacity 0.3s ease; overflow: hidden; }
+        .collapsed { max-height: 0; opacity: 0; pointer-events: none; }
+        .expanded { max-height: 1000px; opacity: 1; }
     </style>
 </head>
 <body class="p-4 md:p-8">
     <div class="max-w-6xl mx-auto">
-        <!-- Header -->
         <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Tool Tracker 🛠️</h1>
-                <p class="text-slate-500">Pantau progres pengerjaan dan lokasi akun tool Anda.</p>
+                <p class="text-slate-500 text-sm">Dashboard Monitoring Proyek Gibikey Studio</p>
             </div>
-            <div id="stats" class="flex gap-4">
-                <!-- Stats injected by JS -->
+            <div class="flex flex-col items-end gap-2">
+                <div id="stats" class="flex gap-4"></div>
+                <div class="flex gap-2">
+                    <button onclick="backupData()" class="text-[10px] bg-slate-800 text-white px-3 py-1.5 rounded-lg font-bold hover:bg-slate-700 transition">💾 BACKUP JSON</button>
+                    <button onclick="document.getElementById('importFile').click()" class="text-[10px] bg-blue-600 text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-500 transition">📥 RESTORE</button>
+                    <input type="file" id="importFile" class="hidden" accept=".json" onchange="restoreData(event)">
+                </div>
             </div>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Form Section -->
             <aside class="lg:col-span-4">
-                <div class="glass-card p-6 rounded-2xl shadow-sm sticky top-8">
-                    <h2 id="formTitle" class="text-xl font-bold mb-4 text-slate-700">Tambah Tool Baru</h2>
-                    <form id="toolForm" class="space-y-4">
-                        <input type="hidden" id="editId">
-                        
-                        <div>
-                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nama Tool</label>
-                            <input type="text" id="toolName" required placeholder="Misal: Image Compressor" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition">
-                        </div>
-                        
-                        <!-- Platform Dropdown -->
-                        <div>
-                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Platform Utama</label>
-                            <select id="toolPlatform" required onchange="handleDropdownChange(this, 'customPlatformWrap')" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
-                                <option value="" disabled selected>Pilih Platform</option>
-                                <option value="Vercel">Vercel</option>
-                                <option value="GitHub">GitHub</option>
-                                <option value="Lovable">Lovable</option>
-                                <option value="Replit">Replit</option>
-                                <option value="Gemini Canvas">Gemini Canvas</option>
-                                <option value="GPT">GPT</option>
-                                <option value="z.ai">z.ai</option>
-                                <option value="ADD_NEW">--- Tambah Platform Baru ---</option>
-                            </select>
-                            <div id="customPlatformWrap" class="hidden mt-2">
-                                <input type="text" id="customPlatform" placeholder="Nama Platform Baru" class="w-full p-2.5 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none">
-                            </div>
-                        </div>
-
-                        <!-- Account Dropdown -->
-                        <div>
-                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Akun (Email)</label>
-                            <select id="toolAccount" required onchange="handleDropdownChange(this, 'customAccountWrap')" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition bg-white text-sm">
-                                <option value="" disabled selected>Pilih Akun</option>
-                                <option value="kkappolo@gmail.com">kkappolo@gmail.com</option>
-                                <option value="komdankaka@smkn1limboto.sch.id">komdankaka@smkn1limboto.sch.id</option>
-                                <option value="rbayu1525@gmail.com">rbayu1525@gmail.com</option>
-                                <option value="ruanggaibytc@gmail.com">ruanggaibytc@gmail.com</option>
-                                <option value="gibikeyaicover@gmail.com">gibikeyaicover@gmail.com</option>
-                                <option value="dokumenpiketpintar@gmail.com">dokumenpiketpintar@gmail.com</option>
-                                <option value="koleksigibi@gmail.com">koleksigibi@gmail.com</option>
-                                <option value="kkappolo3@gmail.com">kkappolo3@gmail.com</option>
-                                <option value="hubuloselvi@gmail.com">hubuloselvi@gmail.com</option>
-                                <option value="ADD_NEW">--- Tambah Akun Baru ---</option>
-                            </select>
-                            <div id="customAccountWrap" class="hidden mt-2">
-                                <input type="email" id="customAccount" placeholder="Alamat Email Baru" class="w-full p-2.5 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none">
-                            </div>
-                        </div>
-
-                        <!-- Status Group -->
-                        <div class="space-y-3">
+                <div class="glass-card rounded-2xl shadow-sm sticky top-8 overflow-hidden">
+                    <button onclick="toggleForm()" class="w-full p-5 flex justify-between items-center bg-white hover:bg-slate-50 transition">
+                        <h2 id="formTitle" class="text-lg font-black text-slate-700 uppercase tracking-tight">Kelola Tool</h2>
+                        <span id="formArrow" class="text-slate-400 transition-transform duration-300">▼</span>
+                    </button>
+                    
+                    <div id="formContent" class="collapsible-content collapsed px-6 pb-6">
+                        <form id="toolForm" class="space-y-4 pt-2">
+                            <input type="hidden" id="editId">
                             <div>
-                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Status Proyek</label>
-                                <select id="toolStatus" onchange="handleStatusChange()" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
-                                    <option value="Pending">Dalam Pengerjaan</option>
-                                    <option value="Deploy">Deploy</option>
-                                    <option value="Publish">Publish</option>
-                                </select>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Nama Tool</label>
+                                <input type="text" id="toolName" required placeholder="Nama Tool" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
                             </div>
-                            
-                            <!-- Sub Status Dropdown -->
-                            <div id="subStatusWrap" class="hidden animate-in fade-in duration-300">
-                                <label id="subStatusLabel" class="block text-xs font-bold text-slate-500 uppercase mb-1 text-blue-600">Platform Deploy</label>
-                                <select id="toolSubStatus" class="w-full p-2.5 rounded-lg border border-blue-100 focus:ring-2 focus:ring-blue-500 outline-none transition bg-blue-50">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Link Proyek</label>
+                                <input type="url" id="toolUrl" placeholder="https://..." class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Platform Utama</label>
+                                <select id="toolPlatform" required onchange="handleDropdownChange(this, 'customPlatformWrap')" class="w-full p-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-white text-sm">
+                                    <option value="" disabled selected>Pilih Platform</option>
                                     <option value="Vercel">Vercel</option>
-                                    <option value="GitHub Pages">GitHub Pages</option>
+                                    <option value="GitHub">GitHub</option>
                                     <option value="Lovable">Lovable</option>
                                     <option value="Replit">Replit</option>
-                                    <option value="Netlify">Netlify</option>
-                                    <option value="Cloudflare">Cloudflare</option>
-                                    <option value="Lainnya">Lainnya</option>
+                                    <option value="Gemini Canvas">Gemini Canvas</option>
+                                    <option value="ADD_NEW">--- Tambah Platform Baru ---</option>
                                 </select>
+                                <div id="customPlatformWrap" class="hidden mt-2">
+                                    <input type="text" id="customPlatform" placeholder="Nama Platform Baru" class="w-full p-2.5 rounded-lg border border-blue-200 outline-none text-sm">
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="pt-2 flex gap-2">
-                            <button type="submit" id="submitBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-blue-100 active:scale-95">
-                                Simpan Tool
-                            </button>
-                            <button type="button" id="cancelEdit" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold px-4 py-3 rounded-xl transition">
-                                Batal
-                            </button>
-                        </div>
-                    </form>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Akun (Email)</label>
+                                <select id="toolAccount" required onchange="handleDropdownChange(this, 'customAccountWrap')" class="w-full p-2.5 rounded-lg border border-slate-200 outline-none bg-white text-sm">
+                                    <option value="" disabled selected>Pilih Akun</option>
+                                    <option value="kkappolo@gmail.com">kkappolo@gmail.com</option>
+                                    <option value="ADD_NEW">--- Tambah Akun Baru ---</option>
+                                </select>
+                                <div id="customAccountWrap" class="hidden mt-2">
+                                    <input type="email" id="customAccount" placeholder="Alamat Email Baru" class="w-full p-2.5 rounded-lg border border-blue-200 outline-none text-sm">
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Status</label>
+                                    <select id="toolStatus" onchange="handleStatusChange()" class="w-full p-2.5 rounded-lg border border-slate-200 outline-none bg-white text-sm">
+                                        <option value="Pending">Dalam Pengerjaan</option>
+                                        <option value="Deploy">Deploy</option>
+                                        <option value="Publish">Publish</option>
+                                    </select>
+                                </div>
+                                <div id="subStatusWrap" class="hidden">
+                                    <select id="toolSubStatus" class="w-full p-2.5 rounded-lg border border-blue-100 bg-blue-50 text-sm">
+                                        <option value="Vercel">Vercel</option>
+                                        <option value="GitHub Pages">GitHub Pages</option>
+                                        <option value="Lovable">Lovable</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pt-2 flex gap-2">
+                                <button type="submit" id="submitBtn" class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition">Simpan Tool</button>
+                                <button type="button" id="cancelEdit" class="hidden bg-slate-200 text-slate-600 font-bold px-4 py-3 rounded-xl">Batal</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </aside>
 
-            <!-- List Section -->
             <main class="lg:col-span-8">
                 <div class="mb-6">
-                    <input type="text" id="searchInput" placeholder="Cari berdasarkan nama, platform, atau akun..." class="w-full p-4 rounded-2xl border border-slate-200 shadow-sm focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
+                    <input type="text" id="searchInput" placeholder="Cari tool..." class="w-full p-4 rounded-2xl border border-slate-200 shadow-sm outline-none bg-white">
                 </div>
-
-                <div id="toolList" class="space-y-4">
-                    <!-- Cards injected by JS -->
-                </div>
-
+                <div id="toolList" class="space-y-4"></div>
                 <div id="emptyState" class="hidden text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
-                    <div class="text-6xl mb-4">📂</div>
-                    <p class="text-slate-500 font-medium text-lg">Belum ada tool yang dicatat.</p>
-                    <p class="text-slate-400 text-sm">Gunakan form di sebelah kiri untuk mulai mendata.</p>
+                    <p class="text-slate-500 font-medium">Belum ada tool yang dicatat.</p>
                 </div>
             </main>
         </div>
     </div>
 
-    <!-- Notification -->
-    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-2xl z-50 font-bold text-center min-w-[200px]">
-        Berhasil!
-    </div>
+    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 opacity-0 transition-all bg-slate-900 text-white px-8 py-4 rounded-2xl z-50 font-bold">Berhasil!</div>
 
     <script>
         let tools = JSON.parse(localStorage.getItem('gibikey_v3_tools')) || [];
         let isEditing = false;
 
-        const toolForm = document.getElementById('toolForm');
-        const toolList = document.getElementById('toolList');
-        const searchInput = document.getElementById('searchInput');
-        const emptyState = document.getElementById('emptyState');
-        const statsContainer = document.getElementById('stats');
-        const notification = document.getElementById('notification');
-        const cancelEditBtn = document.getElementById('cancelEdit');
+        // --- UI TOGGLE LOGIC ---
+        function toggleForm() {
+            const content = document.getElementById('formContent');
+            const arrow = document.getElementById('formArrow');
+            const isCollapsed = content.classList.contains('collapsed');
+            
+            content.classList.toggle('collapsed', !isCollapsed);
+            content.classList.toggle('expanded', isCollapsed);
+            arrow.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
 
-        // Form Helpers
+        function toggleLog(toolId) {
+            const logContent = document.getElementById(`log-${toolId}`);
+            const arrow = document.getElementById(`arrow-${toolId}`);
+            const isCollapsed = logContent.classList.contains('collapsed');
+            
+            // Tutup semua log lain (Opsional, hapus loop ini jika ingin bisa buka banyak sekaligus)
+            document.querySelectorAll('.log-container').forEach(el => {
+                if(el.id !== `log-${toolId}`) el.classList.add('collapsed'), el.classList.remove('expanded');
+            });
+
+            logContent.classList.toggle('collapsed', !isCollapsed);
+            logContent.classList.toggle('expanded', isCollapsed);
+            if(arrow) arrow.innerText = isCollapsed ? '▲' : '▼';
+        }
+
+        // --- CORE LOGIC ---
         function handleDropdownChange(select, wrapId) {
-            const wrap = document.getElementById(wrapId);
-            if (select.value === 'ADD_NEW') {
-                wrap.classList.remove('hidden');
-            } else {
-                wrap.classList.add('hidden');
-            }
+            document.getElementById(wrapId).classList.toggle('hidden', select.value !== 'ADD_NEW');
         }
 
         function handleStatusChange() {
             const status = document.getElementById('toolStatus').value;
-            const subWrap = document.getElementById('subStatusWrap');
-            const subLabel = document.getElementById('subStatusLabel');
-
-            if (status === 'Deploy' || status === 'Publish') {
-                subWrap.classList.remove('hidden');
-                subLabel.innerText = status === 'Deploy' ? 'Platform Deploy' : 'Platform Publish';
-            } else {
-                subWrap.classList.add('hidden');
-            }
+            document.getElementById('subStatusWrap').classList.toggle('hidden', status === 'Pending');
         }
 
         function saveToStorage() {
@@ -210,163 +167,147 @@
             render();
         }
 
-        function showNotification(message) {
-            notification.textContent = message;
-            notification.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                notification.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+        function showNotification(msg) {
+            const n = document.getElementById('notification');
+            n.innerText = msg; n.classList.remove('opacity-0');
+            setTimeout(() => n.classList.add('opacity-0'), 2000);
+        }
+
+        function backupData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tools));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", `gibikey_backup_${new Date().toISOString().slice(0,10)}.json`);
+            dl.click();
+        }
+
+        function restoreData(e) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                tools = JSON.parse(event.target.result);
+                saveToStorage();
+                showNotification('Data Pulih!');
+            };
+            reader.readAsText(e.target.files[0]);
+        }
+
+        // --- LOG OPS ---
+        function addLog(toolId) {
+            const text = prompt("Catatan:");
+            if (text) {
+                const idx = tools.findIndex(t => t.id === toolId);
+                if (!tools[idx].logs) tools[idx].logs = [];
+                tools[idx].logs.unshift({ id: Date.now(), date: new Date().toLocaleDateString('id-ID'), text });
+                saveToStorage();
+                // Buka otomatis setelah tambah
+                setTimeout(() => {
+                    const logContent = document.getElementById(`log-${toolId}`);
+                    logContent.classList.remove('collapsed');
+                    logContent.classList.add('expanded');
+                }, 100);
+            }
+        }
+
+        function editLog(tId, lId) {
+            const tIdx = tools.findIndex(t => t.id === tId);
+            const lIdx = tools[tIdx].logs.findIndex(l => l.id === lId);
+            const newText = prompt("Edit:", tools[tIdx].logs[lIdx].text);
+            if (newText) { tools[tIdx].logs[lIdx].text = newText; saveToStorage(); }
+        }
+
+        function deleteLog(tId, lId) {
+            if(confirm('Hapus?')) {
+                const idx = tools.findIndex(t => t.id === tId);
+                tools[idx].logs = tools[idx].logs.filter(l => l.id !== lId);
+                saveToStorage();
+            }
         }
 
         function deleteTool(id) {
-            if (confirm('Hapus data tool ini secara permanen?')) {
-                tools = tools.filter(t => t.id !== id);
-                saveToStorage();
-                showNotification('Data dihapus');
-            }
+            if(confirm('Hapus Tool?')) { tools = tools.filter(t => t.id !== id); saveToStorage(); }
         }
 
         function editTool(id) {
             const tool = tools.find(t => t.id === id);
-            if (!tool) return;
-
             isEditing = true;
             document.getElementById('editId').value = tool.id;
             document.getElementById('toolName').value = tool.name;
+            document.getElementById('toolUrl').value = tool.url || '';
             document.getElementById('toolStatus').value = tool.status;
-            
-            // Handle Platform
-            const platformSel = document.getElementById('toolPlatform');
-            const platOptions = Array.from(platformSel.options).map(o => o.value);
-            if (platOptions.includes(tool.platform)) {
-                platformSel.value = tool.platform;
-                document.getElementById('customPlatformWrap').classList.add('hidden');
-            } else {
-                platformSel.value = 'ADD_NEW';
-                document.getElementById('customPlatformWrap').classList.remove('hidden');
-                document.getElementById('customPlatform').value = tool.platform;
-            }
-
-            // Handle Account
-            const accSel = document.getElementById('toolAccount');
-            const accOptions = Array.from(accSel.options).map(o => o.value);
-            if (accOptions.includes(tool.account)) {
-                accSel.value = tool.account;
-                document.getElementById('customAccountWrap').classList.add('hidden');
-            } else {
-                accSel.value = 'ADD_NEW';
-                document.getElementById('customAccountWrap').classList.remove('hidden');
-                document.getElementById('customAccount').value = tool.account;
-            }
-
-            // Handle SubStatus
             handleStatusChange();
-            if (tool.subStatus) {
-                document.getElementById('toolSubStatus').value = tool.subStatus;
-            }
-
-            document.getElementById('formTitle').innerText = "Edit Tool";
-            document.getElementById('submitBtn').innerText = "Update Tool";
-            cancelEditBtn.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(!document.getElementById('formContent').classList.contains('expanded')) toggleForm();
+            document.getElementById('submitBtn').innerText = "Update";
+            document.getElementById('cancelEdit').classList.remove('hidden');
+            window.scrollTo(0,0);
         }
 
-        cancelEditBtn.onclick = () => {
-            isEditing = false;
-            toolForm.reset();
-            document.getElementById('customPlatformWrap').classList.add('hidden');
-            document.getElementById('customAccountWrap').classList.add('hidden');
-            document.getElementById('subStatusWrap').classList.add('hidden');
-            document.getElementById('formTitle').innerText = "Tambah Tool Baru";
+        document.getElementById('cancelEdit').onclick = () => {
+            isEditing = false; document.getElementById('toolForm').reset();
             document.getElementById('submitBtn').innerText = "Simpan Tool";
-            cancelEditBtn.classList.add('hidden');
+            document.getElementById('cancelEdit').classList.add('hidden');
         };
 
-        function addLog(toolId) {
-            const logText = prompt("Tambah catatan perkembangan baru:");
-            if (logText && logText.trim() !== "") {
-                const index = tools.findIndex(t => t.id === toolId);
-                if (!tools[index].logs) tools[index].logs = [];
-                
-                tools[index].logs.unshift({
-                    date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
-                    text: logText
-                });
-                saveToStorage();
-            }
-        }
-
         function render() {
-            const searchTerm = searchInput.value.toLowerCase();
-            const filteredTools = tools.filter(t => 
-                t.name.toLowerCase().includes(searchTerm) || 
-                t.platform.toLowerCase().includes(searchTerm) ||
-                t.account.toLowerCase().includes(searchTerm)
-            );
-
-            // Update Stats
-            const total = tools.length;
-            const deployed = tools.filter(t => t.status === 'Deploy' || t.status === 'Publish').length;
-            statsContainer.innerHTML = `
-                <div class="bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200">
-                    <span class="text-[10px] text-slate-400 block uppercase font-black tracking-widest mb-1">Total Tool</span>
-                    <span class="text-2xl font-black text-slate-800">${total}</span>
-                </div>
-                <div class="bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200">
-                    <span class="text-[10px] text-blue-500 block uppercase font-black tracking-widest mb-1">Live/Deploy</span>
-                    <span class="text-2xl font-black text-blue-600">${deployed}</span>
-                </div>
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = tools.filter(t => t.name.toLowerCase().includes(searchTerm));
+            
+            document.getElementById('stats').innerHTML = `
+                <div class="bg-white px-4 py-2 rounded-xl shadow-sm border text-xs font-bold">Total: ${tools.length}</div>
+                <div class="bg-white px-4 py-2 rounded-xl shadow-sm border text-xs font-bold text-blue-600">Live: ${tools.filter(t => t.status !== 'Pending').length}</div>
             `;
 
-            if (filteredTools.length === 0) {
-                toolList.innerHTML = '';
-                emptyState.classList.remove('hidden');
+            if (filtered.length === 0) {
+                document.getElementById('toolList').innerHTML = '';
+                document.getElementById('emptyState').classList.remove('hidden');
             } else {
-                emptyState.classList.add('hidden');
-                toolList.innerHTML = filteredTools.map(tool => {
-                    let statusClass = 'status-pending';
-                    let statusLabel = 'DALAM PROSES';
-                    if(tool.status === 'Deploy') { statusClass = 'status-deploy'; statusLabel = `DEPLOY: ${tool.subStatus}`; }
-                    if(tool.status === 'Publish') { statusClass = 'status-done'; statusLabel = `PUBLISH: ${tool.subStatus}`; }
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('toolList').innerHTML = filtered.map(tool => {
+                    let sClass = 'status-pending'; let progress = '30%';
+                    if(tool.status === 'Deploy') { sClass = 'status-deploy'; progress = '70%'; }
+                    if(tool.status === 'Publish') { sClass = 'status-done'; progress = '100%'; }
 
                     return `
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-4">
-                        <div class="flex flex-col sm:flex-row justify-between items-start gap-3">
-                            <div class="flex-1 w-full">
-                                <div class="flex items-center gap-2 flex-wrap mb-2">
-                                    <h3 class="font-black text-slate-800 text-xl uppercase tracking-tight">${tool.name}</h3>
-                                    <span class="text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider ${statusClass}">
-                                        ${statusLabel}
-                                    </span>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-5 cursor-pointer hover:bg-slate-50 transition" onclick="toggleLog(${tool.id})">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <h3 class="font-black text-slate-800 uppercase text-base">${tool.name}</h3>
+                                        <span class="text-[8px] px-2 py-0.5 rounded-full font-black ${sClass}">${tool.status}</span>
+                                        <span id="arrow-${tool.id}" class="text-[10px] text-slate-300 ml-2">▼</span>
+                                    </div>
+                                    ${tool.url ? `<a href="${tool.url}" target="_blank" onclick="event.stopPropagation()" class="text-[10px] text-blue-500 font-bold">🔗 Buka Proyek</a>` : ''}
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-medium">
-                                    <span class="text-slate-400">🏢 Platform: <span class="text-slate-700">${tool.platform}</span></span>
-                                    <span class="text-slate-400 truncate">👤 Akun: <span class="text-slate-700" title="${tool.account}">${tool.account}</span></span>
+                                <div class="flex gap-1" onclick="event.stopPropagation()">
+                                    <button onclick="editTool(${tool.id})" class="p-1.5 hover:text-blue-600">✎</button>
+                                    <button onclick="deleteTool(${tool.id})" class="p-1.5 hover:text-red-500">✕</button>
                                 </div>
                             </div>
-                            <div class="flex gap-2 shrink-0">
-                                <button onclick="editTool(${tool.id})" class="p-2 bg-slate-50 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition" title="Edit">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                                </button>
-                                <button onclick="deleteTool(${tool.id})" class="p-2 bg-slate-50 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Hapus">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
-                                </button>
+                            <div class="w-full bg-slate-100 h-1 rounded-full mt-3">
+                                <div class="bg-blue-600 h-1 rounded-full transition-all duration-500" style="width: ${progress}"></div>
                             </div>
                         </div>
 
-                        <!-- Development Log -->
-                        <div class="bg-slate-50 rounded-xl p-4">
-                            <div class="flex justify-between items-center mb-3">
-                                <h4 class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Log Perkembangan</h4>
-                                <button onclick="addLog(${tool.id})" class="text-[10px] font-bold text-blue-600 hover:underline">+ Tambah Catatan</button>
-                            </div>
-                            <div class="space-y-2 max-h-32 overflow-y-auto pr-2 custom-scrollbar">
-                                ${tool.logs && tool.logs.length > 0 ? tool.logs.map(log => `
-                                    <div class="text-xs bg-white p-2 rounded-lg border border-slate-100 shadow-xs">
-                                        <span class="text-slate-400 font-bold">${log.date}:</span>
-                                        <span class="text-slate-600">${log.text}</span>
-                                    </div>
-                                `).join('') : '<p class="text-[11px] text-slate-400 italic text-center py-2">Belum ada catatan aktivitas.</p>'}
+                        <div id="log-${tool.id}" class="log-container collapsible-content collapsed bg-slate-50 border-t border-slate-100">
+                            <div class="p-5">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Aktivitas Pengerjaan</h4>
+                                    <button onclick="addLog(${tool.id})" class="text-[10px] font-bold text-blue-600">+ Tambah</button>
+                                </div>
+                                <div class="space-y-2 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
+                                    ${tool.logs && tool.logs.length > 0 ? tool.logs.map(log => `
+                                        <div class="group bg-white p-3 rounded-lg border border-slate-200 shadow-sm text-xs">
+                                            <div class="flex justify-between mb-1">
+                                                <span class="text-slate-400 font-bold text-[9px] uppercase">${log.date}</span>
+                                                <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition">
+                                                    <button onclick="editLog(${tool.id}, ${log.id})" class="text-blue-400">Edit</button>
+                                                    <button onclick="deleteLog(${tool.id}, ${log.id})" class="text-red-300">Hapus</button>
+                                                </div>
+                                            </div>
+                                            <p class="text-slate-600 leading-relaxed" style="white-space: pre-line;">${log.text}</p>
+                                        </div>
+                                    `).join('') : '<p class="text-[10px] text-slate-400 italic text-center py-4">Belum ada catatan aktivitas.</p>'}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -374,50 +315,31 @@
             }
         }
 
-        toolForm.addEventListener('submit', (e) => {
+        document.getElementById('toolForm').onsubmit = (e) => {
             e.preventDefault();
             const id = document.getElementById('editId').value;
             const name = document.getElementById('toolName').value;
+            const url = document.getElementById('toolUrl').value;
             const status = document.getElementById('toolStatus').value;
-            const subStatus = (status === 'Deploy' || status === 'Publish') ? document.getElementById('toolSubStatus').value : null;
-            
-            let platform = document.getElementById('toolPlatform').value;
-            if (platform === 'ADD_NEW') {
-                platform = document.getElementById('customPlatform').value;
-                if (!platform) return alert('Nama Platform Baru harus diisi');
-            }
-
-            let account = document.getElementById('toolAccount').value;
-            if (account === 'ADD_NEW') {
-                account = document.getElementById('customAccount').value;
-                if (!account) return alert('Email Baru harus diisi');
-            }
+            const subStatus = (status !== 'Pending') ? document.getElementById('toolSubStatus').value : null;
+            let platform = document.getElementById('toolPlatform').value === 'ADD_NEW' ? document.getElementById('customPlatform').value : document.getElementById('toolPlatform').value;
+            let account = document.getElementById('toolAccount').value === 'ADD_NEW' ? document.getElementById('customAccount').value : document.getElementById('toolAccount').value;
 
             if (isEditing) {
-                const index = tools.findIndex(t => t.id == id);
-                tools[index] = { ...tools[index], name, status, subStatus, platform, account };
+                const idx = tools.findIndex(t => t.id == id);
+                tools[idx] = { ...tools[idx], name, url, status, subStatus, platform, account };
                 isEditing = false;
-                showNotification('Data tool diperbarui!');
+                showNotification('Berhasil Update!');
             } else {
-                const newTool = {
-                    id: Date.now(),
-                    name,
-                    status,
-                    subStatus,
-                    platform,
-                    account,
-                    logs: [],
-                    createdAt: new Date().toISOString()
-                };
-                tools.unshift(newTool);
-                showNotification('Tool berhasil disimpan!');
+                tools.unshift({ id: Date.now(), name, url, status, subStatus, platform, account, logs: [] });
+                showNotification('Berhasil Simpan!');
             }
-
             saveToStorage();
-            cancelEditBtn.onclick(); 
-        });
+            document.getElementById('cancelEdit').onclick();
+            toggleForm(); // Tutup form setelah simpan
+        };
 
-        searchInput.addEventListener('input', render);
+        document.getElementById('searchInput').oninput = render;
         window.onload = render;
     </script>
 </body>
