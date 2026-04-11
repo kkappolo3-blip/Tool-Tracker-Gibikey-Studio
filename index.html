@@ -340,22 +340,6 @@
                                 </div>
                                 
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Platform Utama</label>
-                                    <select id="toolPlatform" required onchange="handleDropdownChange(this, 'customPlatformWrap')" class="input-field w-full p-3 rounded-xl text-sm">
-                                        <option value="" disabled selected>Pilih Platform</option>
-                                        <option value="Vercel">Vercel</option>
-                                        <option value="GitHub">GitHub</option>
-                                        <option value="Lovable">Lovable</option>
-                                        <option value="Replit">Replit</option>
-                                        <option value="Gemini Canvas">Gemini Canvas</option>
-                                        <option value="ADD_NEW">--- Tambah Platform Baru ---</option>
-                                    </select>
-                                    <div id="customPlatformWrap" class="hidden mt-2">
-                                        <input type="text" id="customPlatform" placeholder="Nama Platform Baru" class="input-field w-full p-3 rounded-xl text-sm border-emerald-500/30">
-                                    </div>
-                                </div>
-                                
-                                <div>
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Akun (Email)</label>
                                     <select id="toolAccount" required onchange="handleDropdownChange(this, 'customAccountWrap')" class="input-field w-full p-3 rounded-xl text-sm">
                                         <option value="" disabled selected>Pilih Akun</option>
@@ -620,7 +604,6 @@
             
             setDropdownValue('toolCreatedWith', 'customCreatedWrap', 'customCreated', tool.createdWith);
             setDropdownValue('toolDeployWith', 'customDeployWrap', 'customDeploy', tool.deployWith);
-            setDropdownValue('toolPlatform', 'customPlatformWrap', 'customPlatform', tool.platform);
             setDropdownValue('toolAccount', 'customAccountWrap', 'customAccount', tool.account);
             
             const formContentEl = document.getElementById('formContent');
@@ -665,7 +648,6 @@
             document.getElementById('cancelEdit').classList.add('hidden');
             document.getElementById('customCreatedWrap').classList.add('hidden');
             document.getElementById('customDeployWrap').classList.add('hidden');
-            document.getElementById('customPlatformWrap').classList.add('hidden');
             document.getElementById('customAccountWrap').classList.add('hidden');
         };
 
@@ -735,10 +717,6 @@
                                 <div class="flex items-start gap-3">
                                     <span class="meta-label">Deploy</span>
                                     <span class="meta-value text-sky-400">${tool.deployWith ? escapeHtml(tool.deployWith) : '<span class="text-slate-500">Belum</span>'}</span>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="meta-label">Platform</span>
-                                    <span class="meta-value">${tool.platform ? escapeHtml(tool.platform) : '<span class="text-slate-500">-</span>'}</span>
                                 </div>
                                 <div class="flex items-start gap-3">
                                     <span class="meta-label">Akun</span>
@@ -833,9 +811,6 @@
             let deployWith = document.getElementById('toolDeployWith').value;
             if (deployWith === 'ADD_NEW') deployWith = document.getElementById('customDeploy').value.trim();
             
-            let platform = document.getElementById('toolPlatform').value;
-            if (platform === 'ADD_NEW') platform = document.getElementById('customPlatform').value.trim();
-            
             let account = document.getElementById('toolAccount').value;
             if (account === 'ADD_NEW') account = document.getElementById('customAccount').value.trim();
 
@@ -843,11 +818,11 @@
 
             if (isEditing) {
                 const idx = tools.findIndex(t => t.id == id);
-                if (idx !== -1) tools[idx] = { ...tools[idx], name, url, status, createdWith, deployWith, platform, account };
+                if (idx !== -1) tools[idx] = { ...tools[idx], name, url, status, createdWith, deployWith, account };
                 isEditing = false;
                 showNotification('Tool berhasil diupdate');
             } else {
-                tools.unshift({ id: Date.now(), name, url, status, createdWith, deployWith, platform, account, logs: [] });
+                tools.unshift({ id: Date.now(), name, url, status, createdWith, deployWith, account, logs: [] });
                 showNotification('Tool berhasil disimpan');
             }
             saveToStorage();
