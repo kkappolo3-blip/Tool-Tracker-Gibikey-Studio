@@ -18,6 +18,7 @@
             --accent-glow: rgba(6, 214, 160, 0.4);
             --card: rgba(17, 24, 39, 0.8);
             --card-border: rgba(100, 116, 139, 0.2);
+            --input-bg: #1e293b; /* Warna lebih terang untuk kontras */
         }
 
         * { box-sizing: border-box; }
@@ -82,11 +83,24 @@
         .progress-deploy { background: linear-gradient(90deg, #38bdf8, #0ea5e9); width: 70%; }
         .progress-publish { background: linear-gradient(90deg, #06d6a0, #10b981); width: 100%; box-shadow: 0 0 10px var(--accent-glow); }
 
-        .input-field { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(100, 116, 139, 0.3); color: var(--fg); transition: all 0.3s ease; }
-        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1); outline: none; }
-        .input-field::placeholder { color: var(--muted); }
+        /* Input Field dengan Kontras Lebih Baik */
+        .input-field { 
+            background: var(--input-bg); 
+            border: 1px solid rgba(100, 116, 139, 0.4); 
+            color: var(--fg); 
+            transition: all 0.3s ease; 
+        }
+        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.15); outline: none; }
+        .input-field::placeholder { color: #94a3b8; }
 
-        select.input-field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 40px; }
+        select.input-field { 
+            appearance: none; 
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); 
+            background-repeat: no-repeat; 
+            background-position: right 12px center; 
+            background-size: 16px; 
+            padding-right: 40px; 
+        }
 
         .btn-primary { background: linear-gradient(135deg, #06d6a0, #10b981); color: #0a0f1a; font-weight: 700; transition: all 0.3s ease; position: relative; overflow: hidden; }
         .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent); transform: translateX(-100%); transition: transform 0.3s ease; }
@@ -188,32 +202,13 @@
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
-        .custom-checkbox:hover {
-            border-color: var(--accent);
-        }
-        .custom-checkbox.checked {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-        .custom-checkbox svg {
-            width: 12px;
-            height: 12px;
-            stroke: var(--bg);
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        .custom-checkbox.checked svg {
-            opacity: 1;
-        }
+        .custom-checkbox:hover { border-color: var(--accent); }
+        .custom-checkbox.checked { background: var(--accent); border-color: var(--accent); }
+        .custom-checkbox svg { width: 12px; height: 12px; stroke: var(--bg); opacity: 0; transition: opacity 0.2s ease; }
+        .custom-checkbox.checked svg { opacity: 1; }
 
-        .btn-icon {
-            padding: 6px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-        .btn-icon:hover {
-            background: rgba(255,255,255,0.1);
-        }
+        .btn-icon { padding: 6px; border-radius: 8px; transition: all 0.2s ease; }
+        .btn-icon:hover { background: rgba(255,255,255,0.1); }
 
         .version-badge {
             font-size: 10px;
@@ -223,6 +218,13 @@
             color: var(--accent);
             font-weight: 700;
             letter-spacing: 0.5px;
+        }
+        
+        .description-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+            line-height: 1.4;
         }
     </style>
 </head>
@@ -240,11 +242,9 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
-                                <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                </svg>
+                            <!-- Logo Baru -->
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center overflow-hidden">
+                                <img src="https://z-cdn-media.chatglm.cn/files/d8fdfef0-aea0-451e-bf18-e3fbfbe0dd03.png?auth_key=1875880803-f0e55146e3ab45f1b0a774cf45c55c15-0-dd35c4a1c7e6f08781244ea584981c8a" alt="Logo" class="w-full h-full object-cover">
                             </div>
                             <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Gibikey Studio</span>
                             <span class="version-badge">V5.0</span>
@@ -297,6 +297,12 @@
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Nama Tool</label>
                                     <input type="text" id="toolName" required placeholder="Masukkan nama tool..." class="input-field w-full p-3 rounded-xl text-sm">
                                 </div>
+
+                                <!-- Field Deskripsi Baru -->
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Deskripsi / Keterangan</label>
+                                    <textarea id="toolDesc" rows="2" placeholder="Tambahkan catatan singkat tentang tool ini..." class="input-field w-full p-3 rounded-xl text-sm resize-none"></textarea>
+                                </div>
                                 
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Link Proyek</label>
@@ -341,9 +347,8 @@
                                 
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Akun (Email)</label>
-                                    <select id="toolAccount" required onchange="handleDropdownChange(this, 'customAccountWrap')" class="input-field w-full p-3 rounded-xl text-sm">
+                                    <select id="toolAccount" required onchange="handleAccountChange(this)" class="input-field w-full p-3 rounded-xl text-sm">
                                         <option value="" disabled selected>Pilih Akun</option>
-                                        <option value="kkappolo@gmail.com">kkappolo@gmail.com</option>
                                         <option value="ADD_NEW">--- Tambah Akun Baru ---</option>
                                     </select>
                                     <div id="customAccountWrap" class="hidden mt-2">
@@ -414,15 +419,20 @@
 
     <script>
         let tools = [];
+        let accounts = ['kkappolo@gmail.com']; // Default account
         let isEditing = false;
         let currentLogEdit = null;
 
+        // Load data from localStorage
         try {
-            const stored = localStorage.getItem('gibikey_v5_tools');
-            if (stored) tools = JSON.parse(stored);
+            const storedTools = localStorage.getItem('gibikey_v5_tools');
+            if (storedTools) tools = JSON.parse(storedTools);
+            
+            const storedAccounts = localStorage.getItem('gibikey_v5_accounts');
+            if (storedAccounts) accounts = JSON.parse(storedAccounts);
         } catch (e) { console.error('Failed to load data:', e); }
 
-        let formContent, formArrow, toolList, emptyState, statsContainer;
+        let formContent, formArrow, toolList, emptyState, statsContainer, accountSelect;
 
         document.addEventListener('DOMContentLoaded', function() {
             formContent = document.getElementById('formContent');
@@ -430,8 +440,23 @@
             toolList = document.getElementById('toolList');
             emptyState = document.getElementById('emptyState');
             statsContainer = document.getElementById('stats');
+            accountSelect = document.getElementById('toolAccount');
+            
+            renderAccountDropdown();
             render();
         });
+
+        function renderAccountDropdown(selectedVal = null) {
+            if (!accountSelect) return;
+            // Keep the "Add New" option
+            let optionsHtml = `<option value="" disabled selected>Pilih Akun</option>`;
+            accounts.forEach(acc => {
+                const selected = (acc === selectedVal) ? 'selected' : '';
+                optionsHtml += `<option value="${acc}" ${selected}>${acc}</option>`;
+            });
+            optionsHtml += `<option value="ADD_NEW">--- Tambah Akun Baru ---</option>`;
+            accountSelect.innerHTML = optionsHtml;
+        }
 
         function toggleForm() {
             if (!formContent || !formArrow) return;
@@ -459,8 +484,16 @@
             if (wrap) wrap.classList.toggle('hidden', select.value !== 'ADD_NEW');
         }
 
+        function handleAccountChange(select) {
+            const wrap = document.getElementById('customAccountWrap');
+            if (wrap) wrap.classList.toggle('hidden', select.value !== 'ADD_NEW');
+        }
+
         function saveToStorage() {
-            try { localStorage.setItem('gibikey_v5_tools', JSON.stringify(tools)); } catch (e) { console.error('Failed to save:', e); }
+            try { 
+                localStorage.setItem('gibikey_v5_tools', JSON.stringify(tools)); 
+                localStorage.setItem('gibikey_v5_accounts', JSON.stringify(accounts));
+            } catch (e) { console.error('Failed to save:', e); }
             render();
         }
 
@@ -474,7 +507,7 @@
         }
 
         function backupData() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tools, null, 2));
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ tools, accounts }, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
             dl.setAttribute("download", `gibikey_backup_v5_${new Date().toISOString().slice(0,10)}.json`);
@@ -487,7 +520,14 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (event) => {
-                try { tools = JSON.parse(event.target.result); saveToStorage(); showNotification('Data berhasil dipulihkan'); }
+                try { 
+                    const data = JSON.parse(event.target.result);
+                    if (data.tools) tools = data.tools;
+                    if (data.accounts) accounts = data.accounts;
+                    saveToStorage(); 
+                    renderAccountDropdown();
+                    showNotification('Data berhasil dipulihkan'); 
+                }
                 catch (err) { showNotification('File tidak valid'); }
             };
             reader.readAsText(file);
@@ -599,12 +639,24 @@
             isEditing = true;
             document.getElementById('editId').value = tool.id;
             document.getElementById('toolName').value = tool.name;
+            document.getElementById('toolDesc').value = tool.description || '';
             document.getElementById('toolUrl').value = tool.url || '';
             document.getElementById('toolStatus').value = tool.status;
             
             setDropdownValue('toolCreatedWith', 'customCreatedWrap', 'customCreated', tool.createdWith);
             setDropdownValue('toolDeployWith', 'customDeployWrap', 'customDeploy', tool.deployWith);
-            setDropdownValue('toolAccount', 'customAccountWrap', 'customAccount', tool.account);
+            
+            // Handle Account Dropdown specifically
+            if (accounts.includes(tool.account)) {
+                renderAccountDropdown(tool.account);
+                document.getElementById('customAccountWrap').classList.add('hidden');
+            } else if (tool.account) {
+                // If account exists in data but not in list (rare case), add it
+                accounts.push(tool.account);
+                saveToStorage();
+                renderAccountDropdown(tool.account);
+                document.getElementById('customAccountWrap').classList.add('hidden');
+            }
             
             const formContentEl = document.getElementById('formContent');
             if (formContentEl && formContentEl.classList.contains('collapsed')) toggleForm();
@@ -649,6 +701,7 @@
             document.getElementById('customCreatedWrap').classList.add('hidden');
             document.getElementById('customDeployWrap').classList.add('hidden');
             document.getElementById('customAccountWrap').classList.add('hidden');
+            renderAccountDropdown(); // Reset account dropdown
         };
 
         function render() {
@@ -691,12 +744,13 @@
                     return `
                     <div class="tool-card glass-card rounded-2xl overflow-hidden" style="animation-delay: ${index * 0.08}s">
                         <div class="p-5">
-                            <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex justify-between items-start gap-4 mb-2">
                                 <div class="flex-1 min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <h3 class="font-bold text-white text-lg tracking-tight">${escapeHtml(tool.name)}</h3>
                                         <span class="text-[9px] px-2.5 py-1 rounded-full font-bold ${statusClass}">${tool.status}</span>
                                     </div>
+                                    ${tool.description ? `<p class="description-text">${escapeHtml(tool.description)}</p>` : ''}
                                 </div>
                                 <div class="flex items-center gap-1">
                                     <button onclick="editTool(${tool.id})" class="action-btn p-2 text-slate-400 hover:text-emerald-400 transition rounded-lg bg-slate-800/50" aria-label="Edit tool">
@@ -754,7 +808,6 @@
                                     ${tool.logs && tool.logs.length > 0 ? tool.logs.map(log => `
                                         <div class="log-item group bg-slate-800/50 p-3 rounded-xl border border-slate-700/30 text-sm ${log.completed ? 'completed' : ''}">
                                             <div class="flex items-start gap-3">
-                                                <!-- Checkbox -->
                                                 <button onclick="toggleLogComplete(${tool.id}, ${log.id})" class="custom-checkbox ${log.completed ? 'checked' : ''}" aria-label="Tandai selesai">
                                                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
@@ -802,6 +855,7 @@
             e.preventDefault();
             const id = document.getElementById('editId').value;
             const name = document.getElementById('toolName').value.trim();
+            const description = document.getElementById('toolDesc').value.trim();
             const url = document.getElementById('toolUrl').value.trim();
             const status = document.getElementById('toolStatus').value;
             
@@ -812,21 +866,28 @@
             if (deployWith === 'ADD_NEW') deployWith = document.getElementById('customDeploy').value.trim();
             
             let account = document.getElementById('toolAccount').value;
-            if (account === 'ADD_NEW') account = document.getElementById('customAccount').value.trim();
+            if (account === 'ADD_NEW') {
+                account = document.getElementById('customAccount').value.trim();
+                // Save new account to list if valid
+                if (account && !accounts.includes(account)) {
+                    accounts.push(account);
+                }
+            }
 
             if (!name) { showNotification('Nama tool tidak boleh kosong'); return; }
 
             if (isEditing) {
                 const idx = tools.findIndex(t => t.id == id);
-                if (idx !== -1) tools[idx] = { ...tools[idx], name, url, status, createdWith, deployWith, account };
+                if (idx !== -1) tools[idx] = { ...tools[idx], name, description, url, status, createdWith, deployWith, account };
                 isEditing = false;
                 showNotification('Tool berhasil diupdate');
             } else {
-                tools.unshift({ id: Date.now(), name, url, status, createdWith, deployWith, account, logs: [] });
+                tools.unshift({ id: Date.now(), name, description, url, status, createdWith, deployWith, account, logs: [] });
                 showNotification('Tool berhasil disimpan');
             }
             saveToStorage();
             document.getElementById('cancelEdit').onclick();
+            renderAccountDropdown(); // Refresh dropdown with new account
             const formContentEl = document.getElementById('formContent');
             if (formContentEl && !formContentEl.classList.contains('collapsed')) toggleForm();
         };
