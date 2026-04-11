@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tool Tracker V5.0 - Gibikey Studio</title>
+    <title>Tool Tracker V5.1 - Gibikey Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
             --accent-glow: rgba(6, 214, 160, 0.4);
             --card: rgba(17, 24, 39, 0.8);
             --card-border: rgba(100, 116, 139, 0.2);
-            --input-bg: #1e293b; /* Warna lebih terang untuk kontras */
+            --input-bg: #1e293b;
         }
 
         * { box-sizing: border-box; }
@@ -83,7 +83,6 @@
         .progress-deploy { background: linear-gradient(90deg, #38bdf8, #0ea5e9); width: 70%; }
         .progress-publish { background: linear-gradient(90deg, #06d6a0, #10b981); width: 100%; box-shadow: 0 0 10px var(--accent-glow); }
 
-        /* Input Field dengan Kontras Lebih Baik */
         .input-field { 
             background: var(--input-bg); 
             border: 1px solid rgba(100, 116, 139, 0.4); 
@@ -158,7 +157,6 @@
 
         .info-grid { display: grid; gap: 8px; }
 
-        /* Modal Styles */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -172,10 +170,7 @@
             pointer-events: none;
             transition: opacity 0.3s ease;
         }
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-content {
             background: var(--bg-secondary);
             border: 1px solid var(--card-border);
@@ -185,14 +180,10 @@
             transform: scale(0.9) translateY(20px);
             transition: transform 0.3s ease;
         }
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
 
-        /* Custom Checkbox */
         .custom-checkbox {
-            width: 20px;
-            height: 20px;
+            width: 20px; height: 20px;
             border: 2px solid var(--muted);
             border-radius: 6px;
             cursor: pointer;
@@ -226,6 +217,25 @@
             margin-top: 4px;
             line-height: 1.4;
         }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 40px 0 24px 0;
+        }
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
     </style>
 </head>
 <body>
@@ -242,12 +252,11 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
                         <div class="flex items-center gap-3 mb-2">
-                            <!-- Logo Baru -->
                             <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center overflow-hidden">
                                 <img src="https://z-cdn-media.chatglm.cn/files/d8fdfef0-aea0-451e-bf18-e3fbfbe0dd03.png?auth_key=1875880803-f0e55146e3ab45f1b0a774cf45c55c15-0-dd35c4a1c7e6f08781244ea584981c8a" alt="Logo" class="w-full h-full object-cover">
                             </div>
                             <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">Gibikey Studio</span>
-                            <span class="version-badge">V5.0</span>
+                            <span class="version-badge">V5.1</span>
                         </div>
                         <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
                             Tool <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Tracker</span>
@@ -298,71 +307,106 @@
                                     <input type="text" id="toolName" required placeholder="Masukkan nama tool..." class="input-field w-full p-3 rounded-xl text-sm">
                                 </div>
 
-                                <!-- Field Deskripsi Baru -->
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Deskripsi / Keterangan</label>
-                                    <textarea id="toolDesc" rows="2" placeholder="Tambahkan catatan singkat tentang tool ini..." class="input-field w-full p-3 rounded-xl text-sm resize-none"></textarea>
+                                    <textarea id="toolDesc" rows="2" placeholder="Tambahkan catatan singkat..." class="input-field w-full p-3 rounded-xl text-sm resize-none"></textarea>
                                 </div>
                                 
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Link Proyek</label>
                                     <input type="url" id="toolUrl" placeholder="https://..." class="input-field w-full p-3 rounded-xl text-sm">
                                 </div>
-                                
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Dibuat Dengan</label>
-                                        <select id="toolCreatedWith" required onchange="handleDropdownChange(this, 'customCreatedWrap')" class="input-field w-full p-3 rounded-xl text-sm">
-                                            <option value="" disabled selected>Pilih...</option>
-                                            <option value="Z.ai">Z.ai</option>
-                                            <option value="Gemini Canvas">Gemini Canvas</option>
-                                            <option value="Lovable">Lovable</option>
-                                            <option value="Replit">Replit</option>
-                                            <option value="GPT">GPT</option>
-                                            <option value="Vercel">Vercel</option>
-                                            <option value="Manual">Manual Coding</option>
-                                            <option value="ADD_NEW">--- Lainnya ---</option>
-                                        </select>
-                                        <div id="customCreatedWrap" class="hidden mt-2">
-                                            <input type="text" id="customCreated" placeholder="Nama lainnya" class="input-field w-full p-2.5 rounded-xl text-sm border-emerald-500/30">
+
+                                <!-- Dibuat Dengan Section -->
+                                <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-700/50 space-y-3">
+                                    <span class="text-[10px] font-bold text-emerald-400 uppercase">Dibuat Dengan</span>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Platform</label>
+                                            <select id="toolCreatedWith" onchange="handleDropdownChange(this, 'customCreatedWrap')" class="input-field w-full p-2 rounded-lg text-sm">
+                                                <option value="">Pilih...</option>
+                                                <option value="Z.ai">Z.ai</option>
+                                                <option value="Gemini Canvas">Gemini Canvas</option>
+                                                <option value="Lovable">Lovable</option>
+                                                <option value="Replit">Replit</option>
+                                                <option value="GPT">GPT</option>
+                                                <option value="Manual">Manual Coding</option>
+                                                <option value="ADD_NEW">Lainnya...</option>
+                                            </select>
+                                            <div id="customCreatedWrap" class="hidden mt-1">
+                                                <input type="text" id="customCreated" placeholder="Nama" class="input-field w-full p-2 rounded-lg text-xs">
+                                            </div>
                                         </div>
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Akun Email</label>
+                                            <select id="toolCreatedAccount" onchange="handleAccountChange(this, 'customCreatedAccountWrap')" class="input-field w-full p-2 rounded-lg text-sm">
+                                                <option value="">Pilih Akun</option>
+                                                <option value="ADD_NEW">Tambah Baru</option>
+                                            </select>
+                                            <div id="customCreatedAccountWrap" class="hidden mt-1">
+                                                <input type="email" id="customCreatedAccount" placeholder="Email" class="input-field w-full p-2 rounded-lg text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Deploy Section -->
+                                <div class="p-3 rounded-xl bg-sky-900/20 border border-sky-700/30 space-y-3">
+                                    <span class="text-[10px] font-bold text-sky-400 uppercase">Di-deploy Dengan</span>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Platform</label>
+                                            <select id="toolDeployWith" onchange="handleDropdownChange(this, 'customDeployWrap')" class="input-field w-full p-2 rounded-lg text-sm">
+                                                <option value="">Belum Deploy</option>
+                                                <option value="Lovable">Lovable</option>
+                                                <option value="Replit">Replit</option>
+                                                <option value="GitHub Pages">GitHub Pages</option>
+                                                <option value="Vercel">Vercel</option>
+                                                <option value="Netlify">Netlify</option>
+                                                <option value="ADD_NEW">Lainnya...</option>
+                                            </select>
+                                            <div id="customDeployWrap" class="hidden mt-1">
+                                                <input type="text" id="customDeploy" placeholder="Nama" class="input-field w-full p-2 rounded-lg text-xs">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Akun Email</label>
+                                            <select id="toolDeployAccount" onchange="handleAccountChange(this, 'customDeployAccountWrap')" class="input-field w-full p-2 rounded-lg text-sm">
+                                                <option value="">Pilih Akun</option>
+                                                <option value="ADD_NEW">Tambah Baru</option>
+                                            </select>
+                                            <div id="customDeployAccountWrap" class="hidden mt-1">
+                                                <input type="email" id="customDeployAccount" placeholder="Email" class="input-field w-full p-2 rounded-lg text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Status & Special Fields -->
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Status</label>
+                                        <select id="toolStatus" onchange="handleStatusChange()" class="input-field w-full p-3 rounded-xl text-sm">
+                                            <option value="Pending">Dalam Pengerjaan</option>
+                                            <option value="Deploy">Deploy</option>
+                                            <option value="Publish">Publish (Siap Pakai)</option>
+                                        </select>
                                     </div>
                                     
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Di-deploy Dengan</label>
-                                        <select id="toolDeployWith" onchange="handleDropdownChange(this, 'customDeployWrap')" class="input-field w-full p-3 rounded-xl text-sm">
-                                            <option value="">Belum Deploy</option>
-                                            <option value="Lovable">Lovable</option>
-                                            <option value="Replit">Replit</option>
-                                            <option value="GitHub Pages">GitHub Pages</option>
-                                            <option value="Vercel">Vercel</option>
-                                            <option value="Netlify">Netlify</option>
-                                            <option value="ADD_NEW">--- Lainnya ---</option>
-                                        </select>
-                                        <div id="customDeployWrap" class="hidden mt-2">
-                                            <input type="text" id="customDeploy" placeholder="Nama lainnya" class="input-field w-full p-2.5 rounded-xl text-sm border-emerald-500/30">
+                                    <!-- Special Fields for Published Tools -->
+                                    <div id="publishFields" class="hidden space-y-3 p-3 rounded-xl bg-emerald-900/20 border border-emerald-700/30">
+                                        <span class="text-[10px] font-bold text-emerald-400 uppercase">Informasi Rilis</span>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Versi</label>
+                                                <input type="text" id="toolVersion" placeholder="1.0.0" class="input-field w-full p-2 rounded-lg text-sm">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Tgl Rilis</label>
+                                                <input type="date" id="toolReleaseDate" class="input-field w-full p-2 rounded-lg text-sm">
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Akun (Email)</label>
-                                    <select id="toolAccount" required onchange="handleAccountChange(this)" class="input-field w-full p-3 rounded-xl text-sm">
-                                        <option value="" disabled selected>Pilih Akun</option>
-                                        <option value="ADD_NEW">--- Tambah Akun Baru ---</option>
-                                    </select>
-                                    <div id="customAccountWrap" class="hidden mt-2">
-                                        <input type="email" id="customAccount" placeholder="Alamat Email Baru" class="input-field w-full p-3 rounded-xl text-sm border-emerald-500/30">
-                                    </div>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Status</label>
-                                    <select id="toolStatus" class="input-field w-full p-3 rounded-xl text-sm">
-                                        <option value="Pending">Dalam Pengerjaan</option>
-                                        <option value="Deploy">Deploy</option>
-                                        <option value="Publish">Publish</option>
-                                    </select>
                                 </div>
                                 
                                 <div class="pt-2 flex gap-3">
@@ -381,7 +425,17 @@
                         </svg>
                         <input type="text" id="searchInput" placeholder="Cari tool..." class="input-field w-full p-4 pl-12 rounded-2xl text-sm" aria-label="Cari tool">
                     </div>
-                    <div id="toolList" class="space-y-4"></div>
+                    
+                    <div id="toolListInProgress"></div>
+                    
+                    <div id="sectionDivider" class="section-divider hidden">
+                        <div class="section-line"></div>
+                        <span class="section-title">Tool Siap Pakai</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div id="toolListReady"></div>
+
                     <div id="emptyState" class="hidden empty-state text-center py-20 rounded-3xl border-2 border-dashed border-slate-700/50">
                         <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800/50 flex items-center justify-center">
                             <svg class="w-8 h-8 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -407,7 +461,7 @@
                     </svg>
                 </button>
             </div>
-            <textarea id="logTextarea" rows="5" class="input-field w-full p-4 rounded-xl text-sm resize-none" placeholder="Tulis catatan aktivitas... (Bisa gunakan Enter untuk baris baru)"></textarea>
+            <textarea id="logTextarea" rows="5" class="input-field w-full p-4 rounded-xl text-sm resize-none" placeholder="Tulis catatan aktivitas..."></textarea>
             <div class="flex gap-3 mt-4">
                 <button onclick="saveLogFromModal()" class="btn-primary flex-1 py-3 rounded-xl text-sm">Simpan</button>
                 <button onclick="closeLogModal()" class="bg-slate-700/50 hover:bg-slate-600/50 text-slate-300 font-bold px-5 py-3 rounded-xl text-sm transition">Batal</button>
@@ -419,43 +473,42 @@
 
     <script>
         let tools = [];
-        let accounts = ['kkappolo@gmail.com']; // Default account
+        let accounts = [];
         let isEditing = false;
         let currentLogEdit = null;
 
-        // Load data from localStorage
         try {
-            const storedTools = localStorage.getItem('gibikey_v5_tools');
+            const storedTools = localStorage.getItem('gibikey_v51_tools');
             if (storedTools) tools = JSON.parse(storedTools);
             
-            const storedAccounts = localStorage.getItem('gibikey_v5_accounts');
+            const storedAccounts = localStorage.getItem('gibikey_v51_accounts');
             if (storedAccounts) accounts = JSON.parse(storedAccounts);
         } catch (e) { console.error('Failed to load data:', e); }
 
-        let formContent, formArrow, toolList, emptyState, statsContainer, accountSelect;
+        let formContent, formArrow, toolListInProgress, toolListReady, emptyState, statsContainer;
 
         document.addEventListener('DOMContentLoaded', function() {
             formContent = document.getElementById('formContent');
             formArrow = document.getElementById('formArrow');
-            toolList = document.getElementById('toolList');
+            toolListInProgress = document.getElementById('toolListInProgress');
+            toolListReady = document.getElementById('toolListReady');
             emptyState = document.getElementById('emptyState');
             statsContainer = document.getElementById('stats');
-            accountSelect = document.getElementById('toolAccount');
             
-            renderAccountDropdown();
+            populateAccountDropdowns();
             render();
         });
 
-        function renderAccountDropdown(selectedVal = null) {
-            if (!accountSelect) return;
-            // Keep the "Add New" option
-            let optionsHtml = `<option value="" disabled selected>Pilih Akun</option>`;
-            accounts.forEach(acc => {
-                const selected = (acc === selectedVal) ? 'selected' : '';
-                optionsHtml += `<option value="${acc}" ${selected}>${acc}</option>`;
-            });
-            optionsHtml += `<option value="ADD_NEW">--- Tambah Akun Baru ---</option>`;
-            accountSelect.innerHTML = optionsHtml;
+        function populateAccountDropdowns() {
+            const createSelect = document.getElementById('toolCreatedAccount');
+            const deploySelect = document.getElementById('toolDeployAccount');
+            
+            const optionsHtml = `<option value="">Pilih Akun</option>` + 
+                accounts.map(acc => `<option value="${acc}">${acc}</option>`).join('') +
+                `<option value="ADD_NEW">Tambah Baru</option>`;
+            
+            createSelect.innerHTML = optionsHtml;
+            deploySelect.innerHTML = optionsHtml;
         }
 
         function toggleForm() {
@@ -484,15 +537,24 @@
             if (wrap) wrap.classList.toggle('hidden', select.value !== 'ADD_NEW');
         }
 
-        function handleAccountChange(select) {
-            const wrap = document.getElementById('customAccountWrap');
+        function handleAccountChange(select, wrapId) {
+            const wrap = document.getElementById(wrapId);
             if (wrap) wrap.classList.toggle('hidden', select.value !== 'ADD_NEW');
+        }
+
+        function handleStatusChange() {
+            const status = document.getElementById('toolStatus').value;
+            const publishFields = document.getElementById('publishFields');
+            publishFields.classList.toggle('hidden', status !== 'Publish');
+            if (status === 'Publish' && !document.getElementById('toolReleaseDate').value) {
+                document.getElementById('toolReleaseDate').value = new Date().toISOString().split('T')[0];
+            }
         }
 
         function saveToStorage() {
             try { 
-                localStorage.setItem('gibikey_v5_tools', JSON.stringify(tools)); 
-                localStorage.setItem('gibikey_v5_accounts', JSON.stringify(accounts));
+                localStorage.setItem('gibikey_v51_tools', JSON.stringify(tools)); 
+                localStorage.setItem('gibikey_v51_accounts', JSON.stringify(accounts));
             } catch (e) { console.error('Failed to save:', e); }
             render();
         }
@@ -510,7 +572,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ tools, accounts }, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `gibikey_backup_v5_${new Date().toISOString().slice(0,10)}.json`);
+            dl.setAttribute("download", `gibikey_backup_v51_${new Date().toISOString().slice(0,10)}.json`);
             dl.click();
             showNotification('Backup berhasil diunduh');
         }
@@ -525,7 +587,7 @@
                     if (data.tools) tools = data.tools;
                     if (data.accounts) accounts = data.accounts;
                     saveToStorage(); 
-                    renderAccountDropdown();
+                    populateAccountDropdowns();
                     showNotification('Data berhasil dipulihkan'); 
                 }
                 catch (err) { showNotification('File tidak valid'); }
@@ -534,7 +596,6 @@
             e.target.value = '';
         }
 
-        // Modal Functions
         function openLogModal(toolId, logId = null) {
             const modal = document.getElementById('logModal');
             const textarea = document.getElementById('logTextarea');
@@ -567,12 +628,8 @@
 
         function saveLogFromModal() {
             if (!currentLogEdit) return;
-            
             const text = document.getElementById('logTextarea').value.trim();
-            if (!text) {
-                showNotification('Catatan tidak boleh kosong');
-                return;
-            }
+            if (!text) { showNotification('Catatan tidak boleh kosong'); return; }
 
             const idx = tools.findIndex(t => t.id === currentLogEdit.toolId);
             if (idx === -1) return;
@@ -581,23 +638,19 @@
 
             if (currentLogEdit.logId) {
                 const logIdx = tools[idx].logs.findIndex(l => l.id === currentLogEdit.logId);
-                if (logIdx !== -1) {
-                    tools[idx].logs[logIdx].text = text;
-                }
+                if (logIdx !== -1) tools[idx].logs[logIdx].text = text;
                 showNotification('Catatan diperbarui');
             } else {
                 tools[idx].logs.unshift({ 
                     id: Date.now(), 
                     date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }), 
-                    text,
-                    completed: false
+                    text, completed: false
                 });
                 showNotification('Catatan ditambahkan');
             }
 
             saveToStorage();
             closeLogModal();
-            
             setTimeout(() => {
                 const logContent = document.getElementById(`log-${currentLogEdit.toolId}`);
                 if (logContent) { logContent.classList.remove('collapsed'); logContent.classList.add('expanded'); }
@@ -609,17 +662,13 @@
             if (tIdx === -1) return;
             const lIdx = tools[tIdx].logs.findIndex(l => l.id === logId);
             if (lIdx === -1) return;
-            
             tools[tIdx].logs[lIdx].completed = !tools[tIdx].logs[lIdx].completed;
             saveToStorage();
         }
 
         function copyLogText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                showNotification('Catatan disalin ke clipboard');
-            }).catch(() => {
-                showNotification('Gagal menyalin');
-            });
+            navigator.clipboard.writeText(text).then(() => showNotification('Catatan disalin'))
+            .catch(() => showNotification('Gagal menyalin'));
         }
 
         function deleteLog(tId, lId) {
@@ -642,21 +691,18 @@
             document.getElementById('toolDesc').value = tool.description || '';
             document.getElementById('toolUrl').value = tool.url || '';
             document.getElementById('toolStatus').value = tool.status;
+            document.getElementById('toolVersion').value = tool.version || '';
+            document.getElementById('toolReleaseDate').value = tool.releaseDate || '';
             
+            handleStatusChange();
+            
+            // Set Created With
             setDropdownValue('toolCreatedWith', 'customCreatedWrap', 'customCreated', tool.createdWith);
-            setDropdownValue('toolDeployWith', 'customDeployWrap', 'customDeploy', tool.deployWith);
+            setAccountValue('toolCreatedAccount', 'customCreatedAccountWrap', 'customCreatedAccount', tool.createdByAccount);
             
-            // Handle Account Dropdown specifically
-            if (accounts.includes(tool.account)) {
-                renderAccountDropdown(tool.account);
-                document.getElementById('customAccountWrap').classList.add('hidden');
-            } else if (tool.account) {
-                // If account exists in data but not in list (rare case), add it
-                accounts.push(tool.account);
-                saveToStorage();
-                renderAccountDropdown(tool.account);
-                document.getElementById('customAccountWrap').classList.add('hidden');
-            }
+            // Set Deploy With
+            setDropdownValue('toolDeployWith', 'customDeployWrap', 'customDeploy', tool.deployWith);
+            setAccountValue('toolDeployAccount', 'customDeployAccountWrap', 'customDeployAccount', tool.deployByAccount);
             
             const formContentEl = document.getElementById('formContent');
             if (formContentEl && formContentEl.classList.contains('collapsed')) toggleForm();
@@ -670,25 +716,25 @@
             const select = document.getElementById(selectId);
             const wrap = document.getElementById(wrapId);
             const input = document.getElementById(inputId);
-            
             let found = false;
-            for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value === value) {
-                    found = true;
-                    break;
-                }
-            }
+            for (let i = 0; i < select.options.length; i++) { if (select.options[i].value === value) { found = true; break; } }
+            if (found && value) { select.value = value; wrap.classList.add('hidden'); } 
+            else if (value) { select.value = 'ADD_NEW'; wrap.classList.remove('hidden'); input.value = value; } 
+            else { select.value = ''; wrap.classList.add('hidden'); }
+        }
+
+        function setAccountValue(selectId, wrapId, inputId, value) {
+            const select = document.getElementById(selectId);
+            const wrap = document.getElementById(wrapId);
+            const input = document.getElementById(inputId);
             
-            if (found && value) {
-                select.value = value;
+            if (accounts.includes(value) || !value) {
+                select.value = value || '';
                 wrap.classList.add('hidden');
-            } else if (value) {
+            } else {
                 select.value = 'ADD_NEW';
                 wrap.classList.remove('hidden');
                 input.value = value;
-            } else {
-                select.value = '';
-                wrap.classList.add('hidden');
             }
         }
 
@@ -700,17 +746,78 @@
             document.getElementById('cancelEdit').classList.add('hidden');
             document.getElementById('customCreatedWrap').classList.add('hidden');
             document.getElementById('customDeployWrap').classList.add('hidden');
-            document.getElementById('customAccountWrap').classList.add('hidden');
-            renderAccountDropdown(); // Reset account dropdown
+            document.getElementById('customCreatedAccountWrap').classList.add('hidden');
+            document.getElementById('customDeployAccountWrap').classList.add('hidden');
+            document.getElementById('publishFields').classList.add('hidden');
+            populateAccountDropdowns();
         };
 
+        // Helper to get account value safely
+        function getAccountValue(selectId, inputId) {
+            let val = document.getElementById(selectId).value;
+            if (val === 'ADD_NEW') val = document.getElementById(inputId).value.trim();
+            if (val && !accounts.includes(val)) {
+                accounts.push(val);
+                populateAccountDropdowns();
+            }
+            return val;
+        }
+
+        // Helper to get platform value safely
+        function getPlatformValue(selectId, inputId) {
+            let val = document.getElementById(selectId).value;
+            if (val === 'ADD_NEW') val = document.getElementById(inputId).value.trim();
+            return val;
+        }
+
+        document.getElementById('toolForm').onsubmit = (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editId').value;
+            const name = document.getElementById('toolName').value.trim();
+            const description = document.getElementById('toolDesc').value.trim();
+            const url = document.getElementById('toolUrl').value.trim();
+            const status = document.getElementById('toolStatus').value;
+            const version = document.getElementById('toolVersion').value.trim();
+            const releaseDate = document.getElementById('toolReleaseDate').value;
+            
+            const createdWith = getPlatformValue('toolCreatedWith', 'customCreated');
+            const createdByAccount = getAccountValue('toolCreatedAccount', 'customCreatedAccount');
+            
+            const deployWith = getPlatformValue('toolDeployWith', 'customDeploy');
+            const deployByAccount = getAccountValue('toolDeployAccount', 'customDeployAccount');
+
+            if (!name) { showNotification('Nama tool tidak boleh kosong'); return; }
+
+            if (isEditing) {
+                const idx = tools.findIndex(t => t.id == id);
+                if (idx !== -1) tools[idx] = { ...tools[idx], name, description, url, status, createdWith, createdByAccount, deployWith, deployByAccount, version, releaseDate };
+                isEditing = false;
+                showNotification('Tool berhasil diupdate');
+            } else {
+                tools.unshift({ id: Date.now(), name, description, url, status, createdWith, createdByAccount, deployWith, deployByAccount, version, releaseDate, logs: [] });
+                showNotification('Tool berhasil disimpan');
+            }
+            saveToStorage();
+            document.getElementById('cancelEdit').onclick();
+            const formContentEl = document.getElementById('formContent');
+            if (formContentEl && !formContentEl.classList.contains('collapsed')) toggleForm();
+        };
+
+        document.getElementById('searchInput').oninput = render;
+        
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLogModal(); });
+
         function render() {
-            if (!toolList || !emptyState || !statsContainer) return;
+            if (!toolListInProgress || !toolListReady || !emptyState || !statsContainer) return;
             const searchTerm = document.getElementById('searchInput')?.value?.toLowerCase() || '';
-            const filtered = tools.filter(t => t.name.toLowerCase().includes(searchTerm));
+            
+            const allFiltered = tools.filter(t => t.name.toLowerCase().includes(searchTerm));
+            const inProgress = allFiltered.filter(t => t.status !== 'Publish');
+            const readyToUse = allFiltered.filter(t => t.status === 'Publish');
+
             const total = tools.length;
             const liveCount = tools.filter(t => t.status !== 'Pending').length;
-            const publishCount = tools.filter(t => t.status === 'Publish').length;
+            const publishCount = readyToUse.length;
 
             statsContainer.innerHTML = `
                 <div class="stat-card glass-card px-4 py-3 rounded-xl">
@@ -722,126 +829,151 @@
                     <div class="stat-number text-2xl font-bold text-emerald-400 font-display">${liveCount}</div>
                 </div>
                 <div class="stat-card glass-card px-4 py-3 rounded-xl">
-                    <div class="text-[10px] text-sky-400 uppercase tracking-wider font-bold">Publish</div>
+                    <div class="text-[10px] text-sky-400 uppercase tracking-wider font-bold">Siap Pakai</div>
                     <div class="stat-number text-2xl font-bold text-sky-400 font-display">${publishCount}</div>
                 </div>
             `;
 
-            if (filtered.length === 0) {
-                toolList.innerHTML = '';
+            const divider = document.getElementById('sectionDivider');
+
+            if (allFiltered.length === 0) {
+                toolListInProgress.innerHTML = '';
+                toolListReady.innerHTML = '';
+                divider.classList.add('hidden');
                 emptyState.classList.remove('hidden');
             } else {
                 emptyState.classList.add('hidden');
-                toolList.innerHTML = filtered.map((tool, index) => {
-                    let statusClass = 'status-pending';
-                    let progressClass = 'progress-pending';
-                    if (tool.status === 'Deploy') { statusClass = 'status-deploy'; progressClass = 'progress-deploy'; }
-                    if (tool.status === 'Publish') { statusClass = 'status-publish'; progressClass = 'progress-publish'; }
+                
+                // Render In Progress
+                if (inProgress.length > 0) {
+                    toolListInProgress.innerHTML = inProgress.map((tool, index) => renderToolCard(tool, index)).join('');
+                } else {
+                    toolListInProgress.innerHTML = '';
+                }
 
-                    const completedLogs = tool.logs?.filter(l => l.completed).length || 0;
-                    const totalLogs = tool.logs?.length || 0;
+                // Render Ready to Use
+                if (readyToUse.length > 0) {
+                    toolListReady.innerHTML = readyToUse.map((tool, index) => renderToolCard(tool, index)).join('');
+                    divider.classList.remove('hidden');
+                } else {
+                    toolListReady.innerHTML = '';
+                    divider.classList.add('hidden');
+                }
+            }
+        }
 
-                    return `
-                    <div class="tool-card glass-card rounded-2xl overflow-hidden" style="animation-delay: ${index * 0.08}s">
-                        <div class="p-5">
-                            <div class="flex justify-between items-start gap-4 mb-2">
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <h3 class="font-bold text-white text-lg tracking-tight">${escapeHtml(tool.name)}</h3>
-                                        <span class="text-[9px] px-2.5 py-1 rounded-full font-bold ${statusClass}">${tool.status}</span>
-                                    </div>
-                                    ${tool.description ? `<p class="description-text">${escapeHtml(tool.description)}</p>` : ''}
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <button onclick="editTool(${tool.id})" class="action-btn p-2 text-slate-400 hover:text-emerald-400 transition rounded-lg bg-slate-800/50" aria-label="Edit tool">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                                    </button>
-                                    <button onclick="deleteTool(${tool.id})" class="action-btn p-2 text-slate-400 hover:text-red-400 transition rounded-lg bg-slate-800/50" aria-label="Hapus tool">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                    </button>
-                                </div>
+        function renderToolCard(tool, index) {
+            let statusClass = 'status-pending';
+            let progressClass = 'progress-pending';
+            if (tool.status === 'Deploy') { statusClass = 'status-deploy'; progressClass = 'progress-deploy'; }
+            if (tool.status === 'Publish') { statusClass = 'status-publish'; progressClass = 'progress-publish'; }
+
+            const completedLogs = tool.logs?.filter(l => l.completed).length || 0;
+            const totalLogs = tool.logs?.length || 0;
+            
+            // Meta display logic
+            const createdInfo = [tool.createdWith, tool.createdByAccount].filter(Boolean).join(' / ');
+            const deployInfo = [tool.deployWith, tool.deployByAccount].filter(Boolean).join(' / ');
+
+            return `
+            <div class="tool-card glass-card rounded-2xl overflow-hidden mb-4" style="animation-delay: ${index * 0.08}s">
+                <div class="p-5">
+                    <div class="flex justify-between items-start gap-4 mb-2">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-bold text-white text-lg tracking-tight">${escapeHtml(tool.name)}</h3>
+                                <span class="text-[9px] px-2.5 py-1 rounded-full font-bold ${statusClass}">${tool.status}</span>
+                                ${tool.version ? `<span class="text-[8px] px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-mono">v${escapeHtml(tool.version)}</span>` : ''}
                             </div>
-                            
-                            <!-- Meta Info Grid -->
-                            <div class="info-grid bg-slate-900/30 rounded-xl p-4 mb-4">
-                                <div class="flex items-start gap-3">
-                                    <span class="meta-label">Dibuat</span>
-                                    <span class="meta-value">${tool.createdWith ? escapeHtml(tool.createdWith) : '<span class="text-slate-500">-</span>'}</span>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="meta-label">Deploy</span>
-                                    <span class="meta-value text-sky-400">${tool.deployWith ? escapeHtml(tool.deployWith) : '<span class="text-slate-500">Belum</span>'}</span>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="meta-label">Akun</span>
-                                    <span class="meta-value truncate">${tool.account ? escapeHtml(tool.account) : '<span class="text-slate-500">-</span>'}</span>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="meta-label">Link</span>
-                                    ${tool.url ? `<a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" class="meta-value text-emerald-400 hover:text-emerald-300 transition truncate flex items-center gap-1">
-                                        <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                        <span class="truncate">${escapeHtml(tool.url)}</span>
-                                    </a>` : '<span class="meta-value text-slate-500">-</span>'}
-                                </div>
-                            </div>
-                            
-                            <!-- Progress Bar -->
-                            <div class="progress-track mb-4"><div class="progress-fill ${progressClass}"></div></div>
-                            
-                            <!-- Toggle Logs Button -->
-                            <button onclick="toggleLog(${tool.id})" class="w-full flex items-center justify-between text-xs text-slate-400 hover:text-slate-300 transition py-2">
-                                <span class="font-semibold">Catatan Aktivitas (${completedLogs}/${totalLogs} selesai)</span>
-                                <span id="arrow-${tool.id}" class="text-slate-500">▼</span>
+                            ${tool.description ? `<p class="description-text">${escapeHtml(tool.description)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="editTool(${tool.id})" class="action-btn p-2 text-slate-400 hover:text-emerald-400 transition rounded-lg bg-slate-800/50" aria-label="Edit tool">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="deleteTool(${tool.id})" class="action-btn p-2 text-slate-400 hover:text-red-400 transition rounded-lg bg-slate-800/50" aria-label="Hapus tool">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             </button>
                         </div>
+                    </div>
+                    
+                    <div class="info-grid bg-slate-900/30 rounded-xl p-4 mb-4">
+                        ${createdInfo ? `
+                        <div class="flex items-start gap-3">
+                            <span class="meta-label">Dibuat</span>
+                            <span class="meta-value">${escapeHtml(createdInfo)}</span>
+                        </div>` : ''}
+                        ${deployInfo ? `
+                        <div class="flex items-start gap-3">
+                            <span class="meta-label">Deploy</span>
+                            <span class="meta-value text-sky-400">${escapeHtml(deployInfo)}</span>
+                        </div>` : ''}
+                        ${tool.releaseDate ? `
+                        <div class="flex items-start gap-3">
+                            <span class="meta-label">Rilis</span>
+                            <span class="meta-value text-emerald-400">${new Date(tool.releaseDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                        </div>` : ''}
+                        <div class="flex items-start gap-3">
+                            <span class="meta-label">Link</span>
+                            ${tool.url ? `<a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" class="meta-value text-emerald-400 hover:text-emerald-300 transition truncate flex items-center gap-1">
+                                <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                <span class="truncate">${escapeHtml(tool.url)}</span>
+                            </a>` : '<span class="meta-value text-slate-500">-</span>'}
+                        </div>
+                    </div>
+                    
+                    <div class="progress-track mb-4"><div class="progress-fill ${progressClass}"></div></div>
+                    
+                    <button onclick="toggleLog(${tool.id})" class="w-full flex items-center justify-between text-xs text-slate-400 hover:text-slate-300 transition py-2">
+                        <span class="font-semibold">Catatan Aktivitas (${completedLogs}/${totalLogs} selesai)</span>
+                        <span id="arrow-${tool.id}" class="text-slate-500">▼</span>
+                    </button>
+                </div>
 
-                        <div id="log-${tool.id}" class="log-container collapsible-content collapsed bg-black/20 border-t border-slate-700/30">
-                            <div class="p-5">
-                                <div class="flex justify-between items-center mb-4">
-                                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Riwayat Catatan</h4>
-                                    <button onclick="openLogModal(${tool.id})" class="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                                        Tambah
-                                    </button>
-                                </div>
-                                <div class="space-y-2 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
-                                    ${tool.logs && tool.logs.length > 0 ? tool.logs.map(log => `
-                                        <div class="log-item group bg-slate-800/50 p-3 rounded-xl border border-slate-700/30 text-sm ${log.completed ? 'completed' : ''}">
-                                            <div class="flex items-start gap-3">
-                                                <button onclick="toggleLogComplete(${tool.id}, ${log.id})" class="custom-checkbox ${log.completed ? 'checked' : ''}" aria-label="Tandai selesai">
-                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                                    </svg>
-                                                </button>
-                                                
-                                                <div class="flex-1 min-w-0">
-                                                    <div class="flex justify-between items-start mb-1">
-                                                        <span class="text-slate-500 font-medium text-[10px] uppercase">${log.date}</span>
-                                                        <div class="flex items-center gap-1">
-                                                            <button onclick="copyLogText(\`${escapeHtml(log.text).replace(/`/g, '\\`').replace(/\n/g, '\\n')}\`)" class="btn-icon text-slate-500 hover:text-sky-400" title="Salin">
-                                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                                            </button>
-                                                            <button onclick="openLogModal(${tool.id}, ${log.id})" class="btn-icon text-slate-500 hover:text-emerald-400" title="Edit">
-                                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                                                            </button>
-                                                            <button onclick="deleteLog(${tool.id}, ${log.id})" class="btn-icon text-slate-500 hover:text-red-400" title="Hapus">
-                                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <p class="log-text text-slate-300 leading-relaxed" style="white-space: pre-line;">${escapeHtml(log.text)}</p>
+                <div id="log-${tool.id}" class="log-container collapsible-content collapsed bg-black/20 border-t border-slate-700/30">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Riwayat Catatan</h4>
+                            <button onclick="openLogModal(${tool.id})" class="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                Tambah
+                            </button>
+                        </div>
+                        <div class="space-y-2 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
+                            ${tool.logs && tool.logs.length > 0 ? tool.logs.map(log => `
+                                <div class="log-item group bg-slate-800/50 p-3 rounded-xl border border-slate-700/30 text-sm ${log.completed ? 'completed' : ''}">
+                                    <div class="flex items-start gap-3">
+                                        <button onclick="toggleLogComplete(${tool.id}, ${log.id})" class="custom-checkbox ${log.completed ? 'checked' : ''}" aria-label="Tandai selesai">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start mb-1">
+                                                <span class="text-slate-500 font-medium text-[10px] uppercase">${log.date}</span>
+                                                <div class="flex items-center gap-1">
+                                                    <button onclick="copyLogText(\`${escapeHtml(log.text).replace(/`/g, '\\`').replace(/\n/g, '\\n')}\`)" class="btn-icon text-slate-500 hover:text-sky-400" title="Salin">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                                    </button>
+                                                    <button onclick="openLogModal(${tool.id}, ${log.id})" class="btn-icon text-slate-500 hover:text-emerald-400" title="Edit">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                                    </button>
+                                                    <button onclick="deleteLog(${tool.id}, ${log.id})" class="btn-icon text-slate-500 hover:text-red-400" title="Hapus">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                                    </button>
                                                 </div>
                                             </div>
+                                            <p class="log-text text-slate-300 leading-relaxed" style="white-space: pre-line;">${escapeHtml(log.text)}</p>
                                         </div>
-                                    `).join('') : `
-                                        <div class="text-center py-8"><div class="text-slate-600 text-sm">Belum ada catatan aktivitas</div></div>
-                                    `}
+                                    </div>
                                 </div>
-                            </div>
+                            `).join('') : `
+                                <div class="text-center py-8"><div class="text-slate-600 text-sm">Belum ada catatan aktivitas</div></div>
+                            `}
                         </div>
-                    </div>`;
-                }).join('');
-            }
+                    </div>
+                </div>
+            </div>`;
         }
 
         function escapeHtml(text) {
@@ -850,53 +982,6 @@
             div.textContent = text;
             return div.innerHTML;
         }
-
-        document.getElementById('toolForm').onsubmit = (e) => {
-            e.preventDefault();
-            const id = document.getElementById('editId').value;
-            const name = document.getElementById('toolName').value.trim();
-            const description = document.getElementById('toolDesc').value.trim();
-            const url = document.getElementById('toolUrl').value.trim();
-            const status = document.getElementById('toolStatus').value;
-            
-            let createdWith = document.getElementById('toolCreatedWith').value;
-            if (createdWith === 'ADD_NEW') createdWith = document.getElementById('customCreated').value.trim();
-            
-            let deployWith = document.getElementById('toolDeployWith').value;
-            if (deployWith === 'ADD_NEW') deployWith = document.getElementById('customDeploy').value.trim();
-            
-            let account = document.getElementById('toolAccount').value;
-            if (account === 'ADD_NEW') {
-                account = document.getElementById('customAccount').value.trim();
-                // Save new account to list if valid
-                if (account && !accounts.includes(account)) {
-                    accounts.push(account);
-                }
-            }
-
-            if (!name) { showNotification('Nama tool tidak boleh kosong'); return; }
-
-            if (isEditing) {
-                const idx = tools.findIndex(t => t.id == id);
-                if (idx !== -1) tools[idx] = { ...tools[idx], name, description, url, status, createdWith, deployWith, account };
-                isEditing = false;
-                showNotification('Tool berhasil diupdate');
-            } else {
-                tools.unshift({ id: Date.now(), name, description, url, status, createdWith, deployWith, account, logs: [] });
-                showNotification('Tool berhasil disimpan');
-            }
-            saveToStorage();
-            document.getElementById('cancelEdit').onclick();
-            renderAccountDropdown(); // Refresh dropdown with new account
-            const formContentEl = document.getElementById('formContent');
-            if (formContentEl && !formContentEl.classList.contains('collapsed')) toggleForm();
-        };
-
-        document.getElementById('searchInput').oninput = render;
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLogModal();
-        });
     </script>
 </body>
 </html>
